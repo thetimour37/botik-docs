@@ -64,9 +64,15 @@ units:
       на зашитый в код id разработчика (не ADMIN_IDS).
       v2.4.0 (2026-10-26): новых переменных окружения нет; удалена разовая
       админ-команда /setmode2all (всех пользователей уже перевели на режим 2).
+      v2.4.1 (2026-12-17): переключение LLM на api-kimi-code. ANTHROPIC_API_KEY
+      заменён на ключ Kimi Code Console; новые переменные ANTHROPIC_BASE_URL
+      (https://api.kimi.ai/coding/), LLM_MODEL (kimi-for-coding),
+      LLM_THINKING (disabled). После правки переменных во вкладке Variables
+      обязательно нажимать «Deploy changes» — иначе контейнер перезапускается
+      со старым снимком. Проверка конфигурации и живого запроса — /debug.
     status: active
     owner: Тимур
-    updated: 2026-10-26
+    updated: 2026-12-17
 
   - id: db-botik-pg
     type: service
@@ -96,7 +102,7 @@ units:
     hosted_on: railway-botik
     purpose: "Психологический коуч-бот для осознанной рефлексии"
     projects: [botik]
-    connects_to: [db-botik-pg, api-anthropic]
+    connects_to: [db-botik-pg, api-kimi-code, api-groq]
     access: [Тимур, Анастасия]
     description: >
       aiogram 3. С 2026-10-14 (итерация 11 PLAN.md — переключение) основная
@@ -132,6 +138,13 @@ units:
       v2.4.0 (2026-10-26): удалена разовая админ-команда /setmode2all
       (использовалась для разового массового перевода пользователей на
       режим 2, после перевода больше не нужна).
+      v2.4.1 (2026-12-17, BOT-79): ответы нейросети временно идут через
+      подписку api-kimi-code (только личное тестирование, реальных
+      пользователей нет). Переход на платный API с оплатой за токены —
+      до 2027-01-02, перед добавлением новых пользователей. В /debug
+      добавлен блок «Нейросеть» (base_url, модель, маскированный ключ,
+      живой тест «1+1»). Откат на Claude: тег claude-v2.3.0 / ветка
+      archive/claude-v2.3.0 или сброс новых переменных в Railway.
       Планировщик v2 (каждую минуту, опрос БД): срок Блока 2
       (trigger_block2_deadlines), утро пн–пт 9:00 (trigger_morning_messages),
       вечер по контракту (trigger_evenings), конец сессии через час
@@ -146,13 +159,38 @@ units:
   - id: api-anthropic
     type: service
     name: "Anthropic Claude API"
-    purpose: "Генерация ответов бота — модель claude-opus-4-5"
+    purpose: "Генерация ответов бота — модель claude-opus-4-5 (до v2.4.1)"
     projects: [botik]
     access: [Тимур]
-    description: "Ключ ANTHROPIC_API_KEY в Railway env."
+    description: >
+      Ключ ANTHROPIC_API_KEY в Railway env. С 2026-12-17 (v2.4.1) бот
+      переключён на api-kimi-code: аккаунт Anthropic заблокирован на сайте
+      до верификации (API-ключ при этом оставался рабочим). Карточка
+      сохранена для возможного возврата: удалить ANTHROPIC_BASE_URL,
+      LLM_MODEL, LLM_THINKING в Railway и вернуть ключ Anthropic либо
+      развернуть тег claude-v2.3.0 (ветка archive/claude-v2.3.0).
+    status: archived
+    owner: Тимур
+    updated: 2026-12-17
+
+  - id: api-kimi-code
+    type: service
+    name: "Kimi Code API"
+    purpose: "Генерация ответов бота — модель kimi-for-coding (временно, для тестирования)"
+    projects: [botik]
+    access: [Тимур]
+    description: >
+      Anthropic-совместимый эндпоинт https://api.kimi.ai/coding/
+      (международный аккаунт). Ключ из Kimi Code Console хранится в
+      ANTHROPIC_API_KEY (Railway env и локальный .env, вне git).
+      Обязательно LLM_THINKING=disabled: иначе первым блоком приходит
+      ThinkingBlock, а небольшой max_tokens уходит на рассуждения.
+      Подписка разрешена только для личного интерактивного использования —
+      перед открытием доступа пользователям (до 2027-01-02) требуется
+      переход на платный API (Kimi Open Platform или Anthropic API).
     status: active
     owner: Тимур
-    updated: 2026-09-02
+    updated: 2026-12-17
 
   - id: api-groq
     type: service
