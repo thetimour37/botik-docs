@@ -16,6 +16,7 @@
 | `product/lean_canvas_botik_20260810.html` | 2026-10-13 | устаревшая версия canvas | `product/lean_canvas_botik_v2.md` |
 | `product/схема общения.html` | 2026-10-13 | заглушка со ссылкой на диаграмму старой машины состояний (normal / reflection / rare_reminders / pause) | `spec/README.md`, `spec/blocks/` |
 | `product/Ботик 2.0 в Картинках версия Клод.png`, `product/Ботик 2.0 в Картинках.png`, `product/Ботик 2.0 в картинках. Value Proposal Canvas.png` | 2026-10-13 | иллюстрации старой версии продукта (Ботик 2.0), удалены из рабочей папки, сохранены в архиве | `product/lean_canvas_botik_v2.md` |
+| `linear-legacy-numbering.md` | 2026-12-17 | таблица старой нумерации задач `#1`–`#24` → `BOT-N`, вынесена из `botik/CLAUDE.md` для экономии контекста | Linear (команда Botik, ключ `BOT`) |
 
 ## Как добавить файл в архив
 
