@@ -42,7 +42,7 @@ title: Параметры (числа, времена, наборы значен
 | ID | Значение | Константа в коде | Используется в |
 |---|---|---|---|
 | P-EVENING-ANSWER-WAIT-MIN | 30 минут на ответ на любой вечерний вопрос | `EVENING_ANSWER_WAIT_MINUTES` в `database_v2.py` | [B4-05](blocks/4-evening.md), [B4-11](blocks/4-evening.md), [B4-13](blocks/4-evening.md) |
-| P-EVENING-MAX-QUESTIONS | не больше 2 уточняющих вопросов за вечер | `EVENING_MAX_QUESTIONS` в `database_v2.py` | [B4-06](blocks/4-evening.md), [B4-09](blocks/4-evening.md) |
+| P-EVENING-MAX-QUESTIONS | не больше 2 уточняющих вопросов за вечер (финальный вопрос B4-23 в лимит не входит) | `EVENING_MAX_QUESTIONS` в `database_v2.py` | [B4-06](blocks/4-evening.md), [B4-09](blocks/4-evening.md) |
 | P-EVENING-MAX-MIN | весь вечер не дольше 90 минут (1,5 часа) | `EVENING_MAX_MINUTES` в `database_v2.py` | [B4-07](blocks/4-evening.md) |
 | P-EVENING-START-WINDOW-MIN | окно начала вечера 30 минут после времени из контракта | `EVENING_START_WINDOW_MINUTES` в `database_v2.py` | [B4-04](blocks/4-evening.md) |
 | P-EVENING-INVITE-VARIANTS | 3 варианта вопроса-приглашения | длина `EVENING_INVITE_MESSAGES` в `texts.py` | [B4-12](blocks/4-evening.md) |
