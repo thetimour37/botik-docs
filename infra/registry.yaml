@@ -179,7 +179,7 @@ units:
   - id: api-kimi-code
     type: service
     name: "Kimi Code API"
-    purpose: "Генерация ответов бота — модель kimi-for-coding (временно, для тестирования)"
+    purpose: "Генерация ответов бота — модель kimi-for-coding (через Anthropic-совместимый API Kimi)"
     projects: [botik]
     access: [Тимур]
     description: >
@@ -188,12 +188,13 @@ units:
       ANTHROPIC_API_KEY (Railway env и локальный .env, вне git).
       Обязательно LLM_THINKING=disabled: иначе первым блоком приходит
       ThinkingBlock, а небольшой max_tokens уходит на рассуждения.
-      Подписка разрешена только для личного интерактивного использования —
-      перед открытием доступа пользователям (до 2027-01-02) требуется
+      Условия подписки Kimi Code ограничивают её личным интерактивным
+      использованием — при подключении реальных пользователей нужно оценить
       переход на платный API (Kimi Open Platform или Anthropic API).
+      Решение о временном режиме до 02.01.2027 отменено 2026-12-25.
     status: active
     owner: Тимур
-    updated: 2026-12-17
+    updated: 2026-12-25
 
   - id: api-groq
     type: service
