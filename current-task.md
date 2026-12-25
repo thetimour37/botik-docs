@@ -6,9 +6,9 @@
 - Linear: BOT-83
 - UUID: bca5e07c-b5aa-4261-a93b-f0d9c895aad0
 - Title: Вечер: добавить финальный вопрос «Что-то ещё?» перед резюме дня
-- Stage: selected
-- Spec commit: -
+- Stage: spec-done
+- Spec commit: 19db7bc
 - Plan comment: -
 - Release version: -
 - Code commits: -
-- Next prompt: СПЕКА / ПЛАН / КОД (после карточки режима — «старт»)
+- Next prompt: /new -> выбрать ПЛАН или КОД -> старт
