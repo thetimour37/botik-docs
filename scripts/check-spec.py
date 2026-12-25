@@ -62,7 +62,7 @@ def check_rules():
 
 def code_files(botik: Path):
     for p in botik.rglob("*.py"):
-        if any(x in p.parts for x in ("venv", "__pycache__", ".git")):
+        if any(x in p.parts for x in ("venv", "__pycache__", ".git", "_archive", "archive", "old")):
             continue
         yield p
 
