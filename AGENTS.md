@@ -11,7 +11,7 @@
 
 ## Задачи и приоритеты (Linear)
 
-- Задачи ведутся **только в Linear**: workspace `ameripresso` → team `Botik` (ключ `BOT`) → project `Botik_v2`. Локальные доски `SCRUMBAN.md` и `backlog.md` — в `_archive/`, не вести и не пополнять.
+- Задачи ведутся **только в Linear**: workspace `ameripresso` → team `Botik team` (ключ `BOT`) → project `Botik_v2`. Локальные доски `SCRUMBAN.md` и `backlog.md` — в `_archive/`, не вести и не пополнять.
 - Идентификатор задачи — `BOT-N` без `#`. Старые `#N` в title и frontmatter старых карточек — прежняя нумерация, новые задачи с `#N` не называть.
 - **Источник постановки** — description issue в Linear (для задач со спекой — раздел «Спека» с GitHub-ссылками `https://github.com/thetimour37/botik-docs/blob/main/spec/…` и номерами правил). Расширенные карточки `tasks/<N>-<slug>.md` существуют только у старых задач (~#1–#60); для новых задач они не требуются. `ideas/` — карточки отложенных идей.
 - **Статусы Linear:** `Idea` → `Backlog` → `Todo` → `In Progress` → `In Review` (код на Railway, идёт живая проверка) → `Done` (`Canceled` — отменено).
