@@ -3,12 +3,13 @@
 Общий фокус работы между сессиями и компьютерами (синхронизируется через git).
 Читать после `git pull --rebase --autostash`; при смене фокуса/этапа сразу коммитить и пушить в `origin main`.
 
-- Linear: BOT-83
-- UUID: bca5e07c-b5aa-4261-a93b-f0d9c895aad0
-- Title: Вечер: добавить финальный вопрос «Что-то ещё?» перед резюме дня
-- Stage: done
-- Spec commit: 19db7bc
+- Linear: BOT-90
+- UUID: f6818c32-f0cc-416c-aea5-3d772eb1c630
+- Title: Вечер: уточняющие вопросы с нумерацией и одной вводной фразой без повтора
+- Stage: spec-done
+- Spec commit: c9078ad
 - Plan comment: -
-- Release version: 2.5.0
-- Code commits: 5a6cce9
-- Next prompt: задача закрыта. Следующая по очереди S1/Б2: «фокус BOT-84»
+- Release version: -
+- Code commits: -
+- Local plan: -
+- Next prompt: реализация B4-24 в коде и тестах
