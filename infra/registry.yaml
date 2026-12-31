@@ -75,9 +75,16 @@ units:
       users.crisis_phase_since добавляется миграцией при старте).
       v2.5.0 (2026-12-25, BOT-83): финальный вопрос «Что-то ещё?» перед резюме
       вечера; новых переменных окружения нет.
+      v2.6.0 (2026-12-31, BOT-84, BOT-91, BOT-90): новая необязательная
+      переменная LLM_SUMMARY_MODEL — отдельная модель вечернего резюме
+      (fallback — LLM_MODEL); для Kimi выбрана k3 (проверена живым вызовом,
+      работает с LLM_THINKING=disabled). Для включения на Railway добавить
+      LLM_SUMMARY_MODEL=k3 в Variables и нажать Deploy changes; в /debug
+      выводится строка summary_model. Код в очереди на push (ожидает
+      подтверждения Тимура).
     status: active
     owner: Тимур
-    updated: 2026-12-25
+    updated: 2026-12-31
 
   - id: db-botik-pg
     type: service
