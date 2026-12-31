@@ -50,6 +50,7 @@ title: Параметры (числа, времена, наборы значен
 | P-SILENCE-DAYS | 3 будних дня без сообщений до проверки (и между проверками) | `SILENCE_DAYS` (переменная окружения, по умолчанию 3) в `database_v2.py` | [B5-02](blocks/5-silence.md), [B5-08](blocks/5-silence.md) |
 | P-MAX-SILENCE-CHECKS | до 3 проверок без ответа, затем `dormant` | `MAX_SILENCE_CHECKS` (переменная окружения, по умолчанию 3) в `database_v2.py` | [B5-08](blocks/5-silence.md) |
 | P-SILENCE-CHECK-VARIANTS | 5 вариантов проверки №1 | длина `SILENCE_DAY3_MESSAGES` в `texts.py` | [B5-03](blocks/5-silence.md) |
+| P-LLM-SUMMARY-MODEL | модель генерации вечернего резюме дня: переменная окружения `LLM_SUMMARY_MODEL`; если не задана — равна основной `LLM_MODEL` (на Railway для Kimi выбрана `k3`: работает с `LLM_THINKING=disabled` и не расходует весь лимит на thinking) | `SUMMARY_MODEL` в `services/claude_async.py` | [B4-18](blocks/4-evening.md) |
 | P-PAUSE-ACK-VARIANTS | 6 вариантов признания паузы | длина `PAUSE_ACK_MESSAGES` в `texts.py` | [B5-05](blocks/5-silence.md) |
 | P-WEEKLY-ON-PAUSE-VARIANTS | 2 варианта заготовки недельного резюме на паузе | длина `WEEKLY_ON_PAUSE_MESSAGES` в `texts.py` | [B5-16](blocks/5-silence.md) |
 
